@@ -2,7 +2,7 @@
 ## Setup Environment
 ###########################################
 
-FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:e1726dc72f5a45d6fde5814c9bdb87cfdf46ea4fd8a5fd806fdda378fffb4ae5 AS builder
+FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:70d1035b5e89c347a38af5a3d5dbc3fd4cb343743c4815511542d1cf29d718c8 AS builder
 
 WORKDIR /app
 
@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 ## Simplify Runtime Image
 ###########################################
 
-FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:e1726dc72f5a45d6fde5814c9bdb87cfdf46ea4fd8a5fd806fdda378fffb4ae5
+FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:70d1035b5e89c347a38af5a3d5dbc3fd4cb343743c4815511542d1cf29d718c8
 
 RUN groupadd --system --gid 999 nonroot \
     && useradd --system --gid 999 --uid 999 --create-home nonroot

@@ -16,9 +16,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-TEST_REFRESH_DATETIME = dt.datetime(
-    year=2026, month=5, day=1, hour=18, minute=54, tzinfo=dt.UTC
-)
+TEST_REFRESH_DATETIME = dt.datetime(year=2026, month=5, day=1, hour=18, minute=54, tzinfo=dt.UTC)
 
 
 @pytest.fixture

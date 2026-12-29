@@ -173,9 +173,7 @@ class RockTheVote:
 
         # Let's figure out at what time should we just give up because we waited
         # too long
-        end_time = dt.datetime.now(tz=dt.UTC) + dt.timedelta(
-            seconds=report_timeout_seconds
-        )
+        end_time = dt.datetime.now(tz=dt.UTC) + dt.timedelta(seconds=report_timeout_seconds)
 
         # If we have a download URL, we can move on and just download the
         # report. Otherwise, as long as we haven't run out of time, we will

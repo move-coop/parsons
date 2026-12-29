@@ -78,7 +78,7 @@ def attempt_optout(
     # Documentation on this json construction is here
     # https://docs.ngpvan.com/reference/common-models
     match_json = {"phones": [{"phoneNumber": phone, "phoneOptInStatus": "O"}]}
-    timestamp = dt.datetime.now(tz=dt.timezone.utc).isoformat(timespec="seconds")
+    timestamp = dt.datetime.now(tz=dt.UTC).isoformat(timespec="seconds")
 
     try:
         response = every_action.update_person_json(id=vanid, match_json=match_json)

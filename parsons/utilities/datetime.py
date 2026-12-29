@@ -4,7 +4,7 @@ from dateutil.parser import parse
 
 
 def date_to_timestamp(
-    value: int | str | dt.datetime, tzinfo: dt.timezone = dt.timezone.utc
+    value: int | str | dt.datetime, tzinfo: dt.timezone = dt.UTC
 ) -> int | None:
     """Convert any date value into a Unix timestamp.
 
@@ -32,13 +32,13 @@ def date_to_timestamp(
 
 def convert_unix_to_readable(ts: str | int) -> str:
     """Convert UNIX timestamps to readable timestamps."""
-    timestamp = dt.datetime.fromtimestamp(int(ts) / 1000, tz=dt.timezone.utc)
+    timestamp = dt.datetime.fromtimestamp(int(ts) / 1000, tz=dt.UTC)
 
     return timestamp.strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
 def parse_date(
-    value: int | str | dt.datetime, tzinfo: dt.timezone = dt.timezone.utc
+    value: int | str | dt.datetime, tzinfo: dt.timezone = dt.UTC
 ) -> dt.datetime | None:
     """
     Parse an arbitrary date value into a Python datetime.

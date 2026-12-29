@@ -65,7 +65,7 @@ Amazon S3 as the cloud storage service:
    * - ``bucket``
      - Yes
      - The S3 bucket to post the file
-   * - ``aws_access_key``
+   * - ``aws_access_key_id``
      - No
      - Required if ``AWS_ACCESS_KEY_ID`` env variable not set.
    * - ``aws_secret_access_key``
@@ -73,7 +73,7 @@ Amazon S3 as the cloud storage service:
      - Required if ``AWS_SECRET_ACCESS_KEY`` env variable not set.
    * - ``public_url_expires``
      - No
-     - Defaults is 60 minutes.
+     - Time until the presigned URL expires, in seconds. Defaults to 3600.
 
 Google Cloud Storage
 --------------------
@@ -87,15 +87,15 @@ Below are the required and optional arguments utilizing Google Cloud Storage as 
    * - Argument
      - Required
      - Description
-   * - ``bucket``
+   * - ``bucket_name``
      - Yes
-     - The S3 bucket to post the file
+     - The GCS bucket to post the file
    * - ``app_creds``
      - No
      - Required if ``GOOGLE_APPLICATION_CREDENTIALS`` env variable not set.
-   * - ``public_url_expire``
+   * - ``public_url_expires``
      - No
-     - Defaults is 60 minutes.
+     - Time until the presigned URL expires, in minutes. Defaults to 60.
 
 Credential Tools
 ================

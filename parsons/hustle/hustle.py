@@ -66,7 +66,7 @@ class Hustle:
         expires_in = resp_json["expires_in"]
         token = resp_json["access_token"]
         logger.info("Authentication token generated; expires in %s seconds", expires_in)
-        expiration = dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=expires_in)
+        expiration = dt.datetime.now(dt.UTC) + dt.timedelta(seconds=expires_in)
         if self.auth is None:
             self.auth = BearerAuth(token, refresh_callback=self._get_auth_token)
         self.auth.api_key = token

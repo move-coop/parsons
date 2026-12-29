@@ -67,7 +67,7 @@
             <a id="nextFileLink" class="nav" href="z_1667beae7de6a577_google_docs_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-29 16:36 +0000
+            created at 2026-12-29 16:57 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -82,7 +82,7 @@
     </div>
 </header>
 <main id="source">
-    <p class="run"><span class="n"><a id="t1" href="#t1">1</a></span><span class="t"><span class="key">import</span> <span class="nam">datetime</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t1" href="#t1">1</a></span><span class="t"><span class="key">import</span> <span class="nam">datetime</span> <span class="key">as</span> <span class="nam">dt</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t2" href="#t2">2</a></span><span class="t"><span class="key">import</span> <span class="nam">gzip</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t3" href="#t3">3</a></span><span class="t"><span class="key">import</span> <span class="nam">logging</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t4" href="#t4">4</a></span><span class="t"><span class="key">import</span> <span class="nam">time</span>&nbsp;</span><span class="r"></span></p>
@@ -480,7 +480,7 @@
     <p class="mis show_mis"><span class="n"><a id="t396" href="#t396">396</a></span><span class="t">        <span class="nam">blob</span> <span class="op">=</span> <span class="nam">bucket</span><span class="op">.</span><span class="nam">blob</span><span class="op">(</span><span class="nam">blob_name</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="mis show_mis"><span class="n"><a id="t397" href="#t397">397</a></span><span class="t">        <span class="nam">url</span> <span class="op">=</span> <span class="nam">blob</span><span class="op">.</span><span class="nam">generate_signed_url</span><span class="op">(</span>&nbsp;</span><span class="r"></span></p>
     <p class="mis mis2 show_mis"><span class="n"><a id="t398" href="#t398">398</a></span><span class="t">            <span class="nam">version</span><span class="op">=</span><span class="str">&quot;v4&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="mis mis2 show_mis"><span class="n"><a id="t399" href="#t399">399</a></span><span class="t">            <span class="nam">expiration</span><span class="op">=</span><span class="nam">datetime</span><span class="op">.</span><span class="nam">timedelta</span><span class="op">(</span><span class="nam">minutes</span><span class="op">=</span><span class="nam">expires_in</span><span class="op">)</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="mis mis2 show_mis"><span class="n"><a id="t399" href="#t399">399</a></span><span class="t">            <span class="nam">expiration</span><span class="op">=</span><span class="nam">dt</span><span class="op">.</span><span class="nam">timedelta</span><span class="op">(</span><span class="nam">minutes</span><span class="op">=</span><span class="nam">expires_in</span><span class="op">)</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="mis mis2 show_mis"><span class="n"><a id="t400" href="#t400">400</a></span><span class="t">            <span class="nam">method</span><span class="op">=</span><span class="str">&quot;GET&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="mis mis2 show_mis"><span class="n"><a id="t401" href="#t401">401</a></span><span class="t">        <span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="mis show_mis"><span class="n"><a id="t402" href="#t402">402</a></span><span class="t">        <span class="key">return</span> <span class="nam">url</span>&nbsp;</span><span class="r"></span></p>
@@ -527,7 +527,7 @@
     <p class="pln"><span class="n"><a id="t443" href="#t443">443</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="mis show_mis"><span class="n"><a id="t444" href="#t444">444</a></span><span class="t">        <span class="nam">client</span> <span class="op">=</span> <span class="nam">storage_transfer</span><span class="op">.</span><span class="nam">StorageTransferServiceClient</span><span class="op">(</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t445" href="#t445">445</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
-    <p class="mis show_mis"><span class="n"><a id="t446" href="#t446">446</a></span><span class="t">        <span class="nam">now</span> <span class="op">=</span> <span class="nam">datetime</span><span class="op">.</span><span class="nam">datetime</span><span class="op">.</span><span class="nam">utcnow</span><span class="op">(</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="mis show_mis"><span class="n"><a id="t446" href="#t446">446</a></span><span class="t">        <span class="nam">now</span> <span class="op">=</span> <span class="nam">dt</span><span class="op">.</span><span class="nam">datetime</span><span class="op">.</span><span class="nam">now</span><span class="op">(</span><span class="nam">tz</span><span class="op">=</span><span class="nam">dt</span><span class="op">.</span><span class="nam">timezone</span><span class="op">.</span><span class="nam">utc</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t447" href="#t447">447</a></span><span class="t">        <span class="com"># Setting the start date and the end date as</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t448" href="#t448">448</a></span><span class="t">        <span class="com"># the same time creates a one-time transfer</span>&nbsp;</span><span class="r"></span></p>
     <p class="mis show_mis"><span class="n"><a id="t449" href="#t449">449</a></span><span class="t">        <span class="nam">one_time_schedule</span> <span class="op">=</span> <span class="op">{</span><span class="str">&quot;day&quot;</span><span class="op">:</span> <span class="nam">now</span><span class="op">.</span><span class="nam">day</span><span class="op">,</span> <span class="str">&quot;month&quot;</span><span class="op">:</span> <span class="nam">now</span><span class="op">.</span><span class="nam">month</span><span class="op">,</span> <span class="str">&quot;year&quot;</span><span class="op">:</span> <span class="nam">now</span><span class="op">.</span><span class="nam">year</span><span class="op">}</span>&nbsp;</span><span class="r"></span></p>
@@ -781,7 +781,7 @@
             <a class="nav" href="z_1667beae7de6a577_google_docs_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-29 16:36 +0000
+            created at 2026-12-29 16:57 +0000
         </p>
     </div>
 </footer>

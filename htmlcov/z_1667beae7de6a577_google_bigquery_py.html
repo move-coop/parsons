@@ -67,7 +67,7 @@
             <a id="nextFileLink" class="nav" href="z_1667beae7de6a577_google_civic_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-29 16:36 +0000
+            created at 2026-12-29 16:57 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -82,7 +82,7 @@
     </div>
 </header>
 <main id="source">
-    <p class="run"><span class="n"><a id="t1" href="#t1">1</a></span><span class="t"><span class="key">import</span> <span class="nam">datetime</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t1" href="#t1">1</a></span><span class="t"><span class="key">import</span> <span class="nam">datetime</span> <span class="key">as</span> <span class="nam">dt</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t2" href="#t2">2</a></span><span class="t"><span class="key">import</span> <span class="nam">json</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t3" href="#t3">3</a></span><span class="t"><span class="key">import</span> <span class="nam">logging</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t4" href="#t4">4</a></span><span class="t"><span class="key">import</span> <span class="nam">pickle</span>&nbsp;</span><span class="r"></span></p>
@@ -1278,7 +1278,7 @@
     <p class="mis show_mis"><span class="n"><a id="t1194" href="#t1194">1194</a></span><span class="t">                <span class="key">raise</span> <span class="nam">ValueError</span><span class="op">(</span><span class="str">&quot;Primary key column contains duplicate values.&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t1195" href="#t1195">1195</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t1196" href="#t1196">1196</a></span><span class="t">        <span class="nam">noise</span> <span class="op">=</span> <span class="fst">f&quot;</span><span class="op">{</span><span class="nam">random</span><span class="op">.</span><span class="nam">randrange</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">10000</span><span class="op">)</span><span class="op">:</span><span class="fst">04</span><span class="op">}</span><span class="fst">&quot;</span><span class="op">[</span><span class="op">:</span><span class="num">4</span><span class="op">]</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t1197" href="#t1197">1197</a></span><span class="t">        <span class="nam">date_stamp</span> <span class="op">=</span> <span class="nam">datetime</span><span class="op">.</span><span class="nam">datetime</span><span class="op">.</span><span class="nam">now</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="nam">strftime</span><span class="op">(</span><span class="str">&quot;%Y%m%d_%H%M&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t1197" href="#t1197">1197</a></span><span class="t">        <span class="nam">date_stamp</span> <span class="op">=</span> <span class="nam">dt</span><span class="op">.</span><span class="nam">datetime</span><span class="op">.</span><span class="nam">now</span><span class="op">(</span><span class="nam">tz</span><span class="op">=</span><span class="nam">dt</span><span class="op">.</span><span class="nam">timezone</span><span class="op">.</span><span class="nam">utc</span><span class="op">)</span><span class="op">.</span><span class="nam">strftime</span><span class="op">(</span><span class="str">&quot;%Y%m%d_%H%M&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t1198" href="#t1198">1198</a></span><span class="t">        <span class="com"># Generate a temp table like &quot;table_tmp_20200210_1230_14212&quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t1199" href="#t1199">1199</a></span><span class="t">        <span class="nam">staging_tbl</span> <span class="op">=</span> <span class="fst">f&quot;</span><span class="op">{</span><span class="nam">target_table</span><span class="op">}</span><span class="fst">_stg_</span><span class="op">{</span><span class="nam">date_stamp</span><span class="op">}</span><span class="fst">_</span><span class="op">{</span><span class="nam">noise</span><span class="op">}</span><span class="fst">&quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t1200" href="#t1200">1200</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
@@ -1555,7 +1555,7 @@
     <p class="pln"><span class="n"><a id="t1471" href="#t1471">1471</a></span><span class="t">            <span class="com"># BigQuery datetimes have no timezone, timestamps do</span>&nbsp;</span><span class="r"></span></p>
     <p class="par run show_par"><span class="n"><a id="t1472" href="#t1472">1472</a></span><span class="t">            <span class="key">if</span> <span class="nam">best_type</span> <span class="op">==</span> <span class="str">&quot;datetime&quot;</span><span class="op">:</span>&nbsp;</span><span class="r"><span class="annotate short">1472&#x202F;&#x219B;&#x202F;1473</span><span class="annotate long">line 1472 didn't jump to line 1473 because the condition on line 1472 was never true</span></span></p>
     <p class="mis show_mis"><span class="n"><a id="t1473" href="#t1473">1473</a></span><span class="t">                <span class="key">for</span> <span class="nam">value</span> <span class="key">in</span> <span class="nam">petl</span><span class="op">.</span><span class="nam">util</span><span class="op">.</span><span class="nam">base</span><span class="op">.</span><span class="nam">values</span><span class="op">(</span><span class="nam">tbl</span><span class="op">.</span><span class="nam">table</span><span class="op">,</span> <span class="nam">stat</span><span class="op">[</span><span class="str">&quot;name&quot;</span><span class="op">]</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
-    <p class="mis show_mis"><span class="n"><a id="t1474" href="#t1474">1474</a></span><span class="t">                    <span class="key">if</span> <span class="nam">isinstance</span><span class="op">(</span><span class="nam">value</span><span class="op">,</span> <span class="nam">datetime</span><span class="op">.</span><span class="nam">datetime</span><span class="op">)</span> <span class="key">and</span> <span class="nam">value</span><span class="op">.</span><span class="nam">tzinfo</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="mis show_mis"><span class="n"><a id="t1474" href="#t1474">1474</a></span><span class="t">                    <span class="key">if</span> <span class="nam">isinstance</span><span class="op">(</span><span class="nam">value</span><span class="op">,</span> <span class="nam">dt</span><span class="op">.</span><span class="nam">datetime</span><span class="op">)</span> <span class="key">and</span> <span class="nam">value</span><span class="op">.</span><span class="nam">tzinfo</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
     <p class="mis show_mis"><span class="n"><a id="t1475" href="#t1475">1475</a></span><span class="t">                        <span class="nam">best_type</span> <span class="op">=</span> <span class="str">&quot;timestamp&quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t1476" href="#t1476">1476</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t1477" href="#t1477">1477</a></span><span class="t">            <span class="key">try</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
@@ -1916,7 +1916,7 @@
             <a class="nav" href="z_1667beae7de6a577_google_civic_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-29 16:36 +0000
+            created at 2026-12-29 16:57 +0000
         </p>
     </div>
 </footer>

@@ -274,9 +274,7 @@ class GitHub:
             direction: Direction to sort.
             since: Timestamp to pull issues since.
             page: Page number. All results are returned if not set.
-            page_size:
-                Page size.
-                Ignored if `page` is not set.
+            page_size: Page size. Ignored if `page` is not set.
 
         Returns:
             Repo issues

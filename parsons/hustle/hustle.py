@@ -1,5 +1,5 @@
+import datetime as dt
 import logging
-from datetime import datetime, timedelta, timezone
 
 from requests import Response, request
 from typing_extensions import (
@@ -52,7 +52,7 @@ class Hustle:
 
     def _get_auth_token(
         self, client_id: str | None = None, client_secret: str | None = None
-    ) -> tuple[str, datetime]:
+    ) -> tuple[str, dt.datetime]:
         """Generate an authorization token."""
         data = {
             "client_id": client_id or self.client_id,
@@ -66,7 +66,7 @@ class Hustle:
         expires_in = resp_json["expires_in"]
         token = resp_json["access_token"]
         logger.info("Authentication token generated; expires in %s seconds", expires_in)
-        expiration = datetime.now(timezone.utc) + timedelta(seconds=expires_in)
+        expiration = dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=expires_in)
         if self.auth is None:
             self.auth = BearerAuth(token, refresh_callback=self._get_auth_token)
         self.auth.api_key = token

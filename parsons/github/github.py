@@ -1,7 +1,7 @@
+import datetime as dt
 import itertools
 import logging
 from collections.abc import Callable
-from datetime import date, datetime
 from functools import wraps
 from http import HTTPStatus
 from pathlib import Path
@@ -254,7 +254,7 @@ class GitHub:
         labels: list[str] | None = None,
         sort: Literal["created", "updated", "comments"] = "created",
         direction: Literal["asc", "desc"] = "desc",
-        since: datetime | date | None = None,
+        since: dt.datetime | dt.date | None = None,
         page: int | None = None,
         page_size: int = 100,
     ) -> Table:

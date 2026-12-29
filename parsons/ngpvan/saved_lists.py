@@ -92,6 +92,10 @@ class SavedLists:
         Upload a saved list. Invalid or unmatched person id records will be ignored. Your api user
         must be shared on the target folder.
 
+        Parsons first posts the table to cloud storage, then asks VAN to load that file.
+        Pass the destination bucket as a keyword argument: ``bucket`` for ``S3``, or
+        ``bucket_name`` for ``GCS``.
+
         Args:
             tbl: Table
                 A parsons table object containing one column of person ids.
@@ -122,8 +126,9 @@ class SavedLists:
                 Replace saved list if already exists. Pass in the list id of the
                 existing list that you would like to overwrite.
             `**url_kwargs`: kwargs
-                Arguments to configure your cloud storage url type. See
-                :ref:`google/cloud_storage:Cloud Storage` for more details.
+                Arguments to configure your cloud storage url type. For ``S3``,
+                ``bucket`` is required. For ``GCS``, ``bucket_name`` is required.
+                See :ref:`google/cloud_storage:Cloud Storage` for more details.
 
         Returns:
             dict

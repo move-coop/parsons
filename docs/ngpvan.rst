@@ -147,6 +147,10 @@ If the VANID record is null, then a new record will be created.
 
 **Upload Saved List**
 
+VAN loads saved lists from a zip file on the public internet. Parsons first posts
+the table to cloud storage, so you must pass the bucket as a keyword argument:
+``bucket`` for S3, or ``bucket_name`` for GCS.
+
 .. code-block:: python
 
    from parsons import VAN, Table
@@ -169,14 +173,17 @@ If the VANID record is null, then a new record will be created.
    bucket_name = 'my_bucket'
    app_creds = 'my_creds.json' # Not required if stored as env variable.
 
-   van.upload_saved_list(
+   van.upload_saved_list_rest(
        tbl,
-       list_name,
-       folder_id,
        url_type,
-       replace=true,
+       folder_id,
+       list_name,
+       description='My Winning List v1.0',
+       callback_url='https://example.com/van-callback',
+       columns=['VANID'],
+       id_column='VANID',
        bucket_name=bucket_name,
-       app_creds=app_creds
+       app_creds=app_creds,
    )
 
 Scores: Loading and Updating

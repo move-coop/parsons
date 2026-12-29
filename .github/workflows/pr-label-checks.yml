@@ -31,10 +31,10 @@ jobs:
       pull-requests: write
 
     steps:
-      - uses: step-security/harden-runner@351661ca32ac09a36dc5ee2d536e3128f2a3c8ed
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
           disable-sudo: true
-          egress-policy: block
+          egress-policy: audit
           allowed-endpoints: ${{ env.ENDPOINT_WHITELIST}}
 
       - name: Update labels based on modified files
@@ -54,10 +54,10 @@ jobs:
       pull-requests: write
 
     steps:
-      - uses: step-security/harden-runner@351661ca32ac09a36dc5ee2d536e3128f2a3c8ed
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
           disable-sudo: true
-          egress-policy: block
+          egress-policy: audit
           allowed-endpoints: ${{ env.ENDPOINT_WHITELIST}}
 
       - name: Update labels based on checkboxes
@@ -68,7 +68,7 @@ jobs:
 
             const mapping = [
               { text: 'label: Breaking change', label: 'breaking-change' },
-              { text: 'label: Non-breaking change', label: 'non-breaking-change' }
+              { text: 'label: Non-breaking change', label: 'non-breaking-change' },
               { text: 'label: AI-Used', label: 'ai-assisted' }
             ];
 
@@ -112,10 +112,10 @@ jobs:
     needs: label-from-checkboxes
 
     steps:
-      - uses: step-security/harden-runner@351661ca32ac09a36dc5ee2d536e3128f2a3c8ed
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c
         with:
           disable-sudo: true
-          egress-policy: block
+          egress-policy: audit
           allowed-endpoints: ${{ env.ENDPOINT_WHITELIST}}
 
       - name: Check for required labels

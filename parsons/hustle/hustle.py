@@ -52,7 +52,7 @@ class Hustle:
         logger.debug(resp_json)
 
         auth_token = resp_json["access_token"]
-        token_expiration = dt.datetime.now(tz=dt.timezone.utc) + dt.timedelta(
+        token_expiration = dt.datetime.now(tz=dt.UTC) + dt.timedelta(
             seconds=resp_json["expires_in"]
         )
         logger.info("Authentication token generated")
@@ -65,7 +65,7 @@ class Hustle:
         """
         logger.debug("Checking token expiration.")
 
-        if dt.datetime.now(tz=dt.timezone.utc) >= self.token_expiration:
+        if dt.datetime.now(tz=dt.UTC) >= self.token_expiration:
             logger.info("Refreshing authentication token.")
             self.auth_token, self.token_expiration = self._get_auth_token(
                 self.client_id, self.client_secret

@@ -92,7 +92,7 @@ class PDI(
 
     def _request(self, url, req_type="GET", post_data=None, args=None, limit=None):
         # Make sure to have a current token before we make another request
-        now = dt.datetime.now(tz=dt.timezone.utc)
+        now = dt.datetime.now(tz=dt.UTC)
         if now > self.session_exp:
             self._get_session_token()
 

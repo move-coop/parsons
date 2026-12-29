@@ -16,9 +16,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-TEST_REFRESH_DATETIME = dt.datetime(
-    year=2026, month=5, day=1, hour=18, minute=54, tzinfo=dt.timezone.utc
-)
+TEST_REFRESH_DATETIME = dt.datetime(year=2026, month=5, day=1, hour=18, minute=54, tzinfo=dt.UTC)
 
 
 @pytest.fixture
@@ -63,7 +61,7 @@ def bearer_auth_token_name() -> BearerAuth:
 def bearer_auth_expires() -> BearerAuth:
     """Fixture for creating a BearerAuth object with a non-expired token."""
     api_token = secrets.token_hex(64)
-    now = dt.datetime.now(tz=dt.timezone.utc)
+    now = dt.datetime.now(tz=dt.UTC)
     later = now + dt.timedelta(seconds=600)
     return BearerAuth(api_token, expires=later)
 
@@ -72,7 +70,7 @@ def bearer_auth_expires() -> BearerAuth:
 def bearer_auth_expired() -> BearerAuth:
     """Fixture for creating a BearerAuth object with an expired token."""
     api_token = secrets.token_hex(64)
-    now = dt.datetime.now(tz=dt.timezone.utc)
+    now = dt.datetime.now(tz=dt.UTC)
     before = now - dt.timedelta(seconds=600)
     return BearerAuth(api_token, expires=before)
 
@@ -81,7 +79,7 @@ def bearer_auth_expired() -> BearerAuth:
 def bearer_auth_refresh_callback() -> BearerAuth:
     """Fixture for creating a BearerAuth object with a refresh callback and an expired token."""
     api_token = secrets.token_hex(64)
-    now = dt.datetime.now(tz=dt.timezone.utc)
+    now = dt.datetime.now(tz=dt.UTC)
     now_plus = now - dt.timedelta(seconds=600)
 
     def refresh_callback() -> tuple[str, dt.datetime]:
@@ -94,7 +92,7 @@ def bearer_auth_refresh_callback() -> BearerAuth:
     ("auth_kwargs", "expected_attr", "expected_value_key"),
     [
         ({}, "api_key", "api_token"),
-        ({"expires": dt.datetime.now(tz=dt.timezone.utc)}, "expires", "expires"),
+        ({"expires": dt.datetime.now(tz=dt.UTC)}, "expires", "expires"),
         ({"token_name": "LoginToken"}, "token_name", "token_name"),
         ({"token_divider": ":"}, "token_divider", "token_divider"),
         ({"header_name": "AuthHeader"}, "header_name", "header_name"),
@@ -140,13 +138,13 @@ def test_auth_strips() -> None:
         ({"token_divider": ":"}, {"token_divider": ":"}, True),
         ({"token_divider": ":"}, {"token_divider": " "}, False),
         (
-            {"expires": (now := dt.datetime.now(tz=dt.timezone.utc))},
+            {"expires": (now := dt.datetime.now(tz=dt.UTC))},
             {"expires": now},
             True,
         ),
         (
-            {"expires": dt.datetime.now(tz=dt.timezone.utc)},
-            {"expires": dt.datetime.now(tz=dt.timezone.utc) + dt.timedelta(seconds=600)},
+            {"expires": dt.datetime.now(tz=dt.UTC)},
+            {"expires": dt.datetime.now(tz=dt.UTC) + dt.timedelta(seconds=600)},
             False,
         ),
     ],

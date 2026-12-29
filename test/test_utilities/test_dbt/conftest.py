@@ -51,7 +51,7 @@ def run_execution_result_factory() -> Callable[[list[NodeResult] | None], RunExe
         )
 
         result.metadata = ManifestMetadata(
-            generated_at=dt.datetime.now(tz=dt.timezone.utc),
+            generated_at=dt.datetime.now(tz=dt.UTC),
             project_id="parsons_project",
         )
 

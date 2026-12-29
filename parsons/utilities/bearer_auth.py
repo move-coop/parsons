@@ -124,7 +124,7 @@ class BearerAuth(AuthBase):
         if self.expires is None:
             return
 
-        if dt.datetime.now(tz=dt.timezone.utc) <= self.expires:
+        if dt.datetime.now(tz=dt.UTC) <= self.expires:
             return
 
         if self.refresh_callback is not None:

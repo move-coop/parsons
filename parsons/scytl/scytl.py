@@ -109,7 +109,7 @@ class Scytl:
             return None
 
         temp = parsedate(input_dt, tzinfos=TZ_INFO)
-        temp = temp.astimezone(dt.timezone.utc)
+        temp = temp.astimezone(dt.UTC)
 
         return temp
 

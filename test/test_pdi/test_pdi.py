@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+import datetime as dt
 
 import pytest
 from requests_mock import Mocker
@@ -82,7 +82,7 @@ def test_authentication_header_refresh(
     )
     mock_pdi._get_session_token()
     requests_mock.reset_mock()
-    current_datetime = datetime.now(tz=timezone.utc)
+    current_datetime = dt.datetime.now(tz=dt.UTC)
     assert mock_pdi.session_exp < current_datetime
     assert mock_pdi.session_auth.expires
     assert mock_pdi.session_auth.expires < current_datetime

@@ -1,5 +1,5 @@
+import datetime as dt
 import logging
-from datetime import timezone
 from json.decoder import JSONDecodeError
 
 import requests
@@ -90,7 +90,7 @@ class PDI(
         data = res.json()
         self.session_auth = BearerAuth(
             data["AccessToken"],
-            expires=parse(data["ExpirationDate"]).replace(tzinfo=timezone.utc),
+            expires=parse(data["ExpirationDate"]).replace(tzinfo=dt.UTC),
             refresh_callback=self._get_session_token,
         )
         return self.session_auth.api_key, self.session_auth.expires

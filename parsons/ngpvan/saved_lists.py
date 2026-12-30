@@ -186,7 +186,9 @@ class SavedLists:
         )
         return file_load_job_response
 
-    @deprecated("Deprecated method. Use upload_saved_list_rest instead.")
+    @deprecated(
+        "Deprecated method. Use upload_saved_list_rest instead. Removal expected on or after 2027-07-01."
+    )
     def upload_saved_list(
         self,
         tbl,
@@ -230,7 +232,7 @@ class SavedLists:
         .. version-deprecated:: v0.17.0
 
             Deprecated in favor of :meth:`~parsons.ngpvan.scores.SavedLists.upload_saved_list_rest`.
-            Removal scheduled for v8.0.0.
+            Removal expected on or after 2027-07-01.
 
         """
         # Move to cloud storage
@@ -249,8 +251,8 @@ class SavedLists:
                 "Saved list already exists. Set to replace argument to True or change list name."
             )
 
-        # i think we dont need this if we have the warning in the funciton description,
-        # perhapse a style/standanrds decision
+        # i think we don't need this if we have the warning in the function description,
+        # perhaps a style/standards decision
         if id_type == "vanid":
             warnings.warn(
                 "The NVPVAN SOAP API is deprecated, consider using parsons.VAN.upload_saved_list_rest if you are uploading a list of vanids.",

@@ -80,12 +80,12 @@ def check(
     .. version-changed:: v6.1.0
 
         Deprecated third positional argument `opt` in favor of `optional` keyword argument.
-        Removal scheduled for v8.0.0.
+        Removal expected on or after 2028-07-01.
 
     .. version-changed:: v6.1.0
 
         Renamed second positional argument `field` to `value`, adding deprecated `field` keyword argument for compatibility.
-        Removal scheduled for v8.0.0.
+        Removal expected on or after 2028-07-01.
 
     """
     # Handle deprecated arguments
@@ -93,7 +93,8 @@ def check(
         warnings.warn(
             "The 'opt' positional argument is deprecated. "
             "Use the 'optional' keyword argument. "
-            "Overriding 'optional' with value of 'opt' for backwards-compatibility.",
+            "Overriding 'optional' with value of 'opt' for backwards-compatibility. "
+            "Removal expected on or after 2028-07-01.",
             DeprecationWarning,
             stacklevel=2,
         )
@@ -103,7 +104,8 @@ def check(
         warnings.warn(
             "The 'field' keyword argument is deprecated. "
             "Use the 'value' positional or keyword argument. "
-            "Overriding 'value' with value of 'field' for backwards-compatibility.",
+            "Overriding 'value' with value of 'field' for backwards-compatibility. "
+            "Removal expected on or after 2028-07-01.",
             DeprecationWarning,
             stacklevel=2,
         )

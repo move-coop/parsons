@@ -920,14 +920,15 @@ class ToFrom:
         .. version-changed:: v6.2.0
 
             Deprecated `str` argument in favor of `csv_string` to avoid shadowing `str` type.
-            Removal scheduled for v8.0.0.
+            Removal expected on or after 2028-07-01.
 
         """
         from parsons import Table
 
         if str:
             warnings.warn(
-                "`str` keyword argument to `from_csv_string` is deprecated, use `csv_string`",
+                "`str` keyword argument to `from_csv_string` is deprecated, use `csv_string`. "
+                "Removal expected on or after 2028-07-01.",
                 DeprecationWarning,
                 stacklevel=2,
             )

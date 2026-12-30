@@ -1552,7 +1552,9 @@ class ActionNetwork:
         )
         return response
 
-    @deprecated("Deprecated method. Use upsert_person instead.")
+    @deprecated(
+        "Deprecated method. Use upsert_person instead. Removal expected on or after 2027-07-01."
+    )
     def add_person(
         self,
         email_address: str
@@ -1580,7 +1582,7 @@ class ActionNetwork:
         .. version-deprecated:: v0.21.0
 
             Deprecated in favor of :meth:`upsert_person`.
-            Removal scheduled for v8.0.0.
+            Removal expected on or after 2027-07-01.
 
         """
         self.upsert_person(
@@ -2216,12 +2218,13 @@ class ActionNetwork:
         .. version-changed:: v1.2.0
 
             Deprecated `per_page` argument.
-            Removal scheduled for v8.0.0.
+            Removal expected on or after 2027-07-01.
 
         """
         if per_page:
             warnings.warn(
-                "per_page is a deprecated argument to get_tags",
+                "per_page is a deprecated argument to get_tags. "
+                "Removal expected on or after 2027-07-01.",
                 DeprecationWarning,
                 stacklevel=2,
             )

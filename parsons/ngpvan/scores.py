@@ -233,7 +233,9 @@ class FileLoadingJobs:
     def __init__(self, van_connection):
         self.connection = van_connection
 
-    @deprecated("Deprecated method. Use upload_scores instead.")
+    @deprecated(
+        "Deprecated method. Use upload_scores instead. Removal expected on or after 2027-07-01."
+    )
     def create_file_load(
         self,
         file_name,
@@ -289,7 +291,7 @@ class FileLoadingJobs:
         .. version-deprecated:: v0.7.0
 
             Deprecated in favor of :meth:`~parsons.ngpvan.scores.Scores.upload_scores`.
-            Removal scheduled for v8.0.0.
+            Removal expected on or after 2027-07-01.
 
         """
         columns = [{"name": c} for c in columns]
@@ -334,7 +336,9 @@ class FileLoadingJobs:
         logger.info("Score loading job %s created.", r)
         return r
 
-    @deprecated("Deprecated method. Use upload_scores instead.")
+    @deprecated(
+        "Deprecated method. Use upload_scores instead. Removal expected on or after 2027-07-01."
+    )
     def create_file_load_multi(
         self,
         file_name,
@@ -386,7 +390,7 @@ class FileLoadingJobs:
         .. version-deprecated:: v0.7.0
 
             Deprecated in favor of :meth:`~parsons.ngpvan.scores.Scores.upload_scores`.
-            Removal scheduled for v8.0.0.
+            Removal expected on or after 2027-07-01.
 
         """
         columns = [{"name": c} for c in columns]

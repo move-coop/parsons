@@ -143,21 +143,25 @@ class Slack:
             and icon_emoji args to customize the attributes of the user posting the message.
             See `<https://docs.slack.dev/reference/methods/chat.postMessage#legacy_authorship>`__
             for more information about legacy authorship.
+            Removal expected on or after 2027-07-01.
 
         .. version-changed:: v3.0.0
 
             Removed `thread_ts` argument in favor of `parent_message_id`.
+            Removal expected on or after 2027-07-01.
 
         """
         if "as_user" in kwargs:
             warnings.warn(
-                "as_user is a deprecated argument to message_channel.",
+                "as_user is a deprecated argument to message_channel. "
+                "Removal expected on or after 2027-07-01.",
                 DeprecationWarning,
                 stacklevel=2,
             )
         if "thread_ts" in kwargs:
             warnings.warn(
-                "thread_ts argument to message_channel will be ignored. Use parent_message_id.",
+                "thread_ts argument to message_channel will be ignored. Use parent_message_id. "
+                "Removal expected on or after 2027-07-01.",
                 DeprecationWarning,
                 stacklevel=2,
             )

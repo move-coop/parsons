@@ -279,6 +279,7 @@ class GoogleSheets:
         .. version-changed:: v0.14.0
 
             Deprecated `sheet_index` argument in favor of `worksheet`.
+            Removal expected on or after 2027-07-01.
 
         """
         if not table.num_rows:
@@ -289,7 +290,8 @@ class GoogleSheets:
         if "sheet_index" in kwargs:
             worksheet = kwargs["sheet_index"]
             warnings.warn(
-                "Argument deprecated. Use worksheet instead.",
+                "Argument deprecated. Use worksheet instead. "
+                "Removal expected on or after 2027-07-01.",
                 DeprecationWarning,
                 stacklevel=2,
             )
@@ -402,13 +404,15 @@ class GoogleSheets:
         .. version-changed:: v0.14.0
 
             Deprecated `sheet_index` argument in favor of `worksheet`.
+            Removal expected on or after 2027-07-01.
 
         """
         # This is in here to ensure backwards compatibility with previous versions of Parsons.
         if "sheet_index" in kwargs:
             worksheet = kwargs["sheet_index"]
             warnings.warn(
-                "Argument deprecated. Use worksheet instead.",
+                "Argument deprecated. Use worksheet instead. "
+                "Removal expected on or after 2027-07-01.",
                 DeprecationWarning,
                 stacklevel=2,
             )
@@ -494,7 +498,9 @@ class GoogleSheets:
         ws.format(range, cell_format)
         logger.info("Formatted worksheet")
 
-    @deprecated("Deprecated method. Use get_worksheet instead.")
+    @deprecated(
+        "Deprecated method. Use get_worksheet instead. Removal expected on or after 2027-07-01."
+    )
     def read_sheet(self, spreadsheet_id, sheet_index=0):
         """
         Read the first worksheet with by index to a Table.
@@ -502,11 +508,14 @@ class GoogleSheets:
         .. version-deprecated:: v0.14.0
 
             Deprecated in favor of :meth:`get_worksheet`.
+            Removal expected on or after 2027-07-01.
 
         """
         return self.get_worksheet(spreadsheet_id, sheet_index)
 
-    @deprecated("Deprecated method. Use get_worksheet instead.")
+    @deprecated(
+        "Deprecated method. Use get_worksheet instead. Removal expected on or after 2027-07-01."
+    )
     def read_sheet_with_title(self, spreadsheet_id, title):
         """
         Read the first worksheet with a matching title to a Table.
@@ -514,11 +523,14 @@ class GoogleSheets:
         .. version-deprecated:: v0.14.0
 
             Deprecated in favor of :meth:`get_worksheet`.
+            Removal expected on or after 2027-07-01.
 
         """
         return self.get_worksheet(spreadsheet_id, title)
 
-    @deprecated("Deprecated method. Use get_worksheet_index instead.")
+    @deprecated(
+        "Deprecated method. Use get_worksheet_index instead. Removal expected on or after 2027-07-01."
+    )
     def get_sheet_index_with_title(self, spreadsheet_id, title):
         """
         Get the index of the first worksheet with a matching title.
@@ -526,6 +538,7 @@ class GoogleSheets:
         .. version-deprecated:: v0.14.0
 
             Deprecated in favor of :meth:`get_worksheet_index`.
+            Removal expected on or after 2027-07-01.
 
         """
         return self.get_worksheet_index(spreadsheet_id, title)

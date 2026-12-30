@@ -126,40 +126,56 @@ class APIConnector:
             self.session.headers = headers  # type: ignore [ty:invalid-assignment]
 
     @property
-    @deprecated("Use '.session.auth' instead")
-    def auth(self): ...
+    @deprecated("Use '.session.auth' instead. Removal expected on or after 2028-07-01.")
+    def auth(self):
+        """
+        Access the authentication handler from the :class:`~requests.Session`.
+
+        .. version-deprecated:: v6.2.0
+
+            Removal expected on or after 2028-07-01.
+
+        """
 
     @auth.getter
-    @deprecated("Use '.session.auth' instead")
+    @deprecated("Use '.session.auth' instead. Removal expected on or after 2028-07-01.")
     def auth(self) -> _AuthType:
         return self.session.auth
 
     @auth.setter
-    @deprecated("Use '.session.auth' instead")
+    @deprecated("Use '.session.auth' instead. Removal expected on or after 2028-07-01.")
     def auth(self, value: _AuthType | None) -> None:
         self.session.auth = value
 
     @auth.deleter
-    @deprecated("Use '.session.auth' instead")
+    @deprecated("Use '.session.auth' instead. Removal expected on or after 2028-07-01.")
     def auth(self) -> None:
         del self.session.auth
 
     @property
-    @deprecated("Use '.session.headers' instead")
-    def headers(self): ...
+    @deprecated("Use '.session.headers' instead. Removal expected on or after 2028-07-01.")
+    def headers(self):
+        """
+        Access the headers from the :class:`~requests.Session`.
+
+        .. version-deprecated:: v6.2.0
+
+            Removal expected on or after 2028-07-01.
+
+        """
 
     @headers.getter
-    @deprecated("Use '.session.headers' instead")
+    @deprecated("Use '.session.headers' instead. Removal expected on or after 2028-07-01.")
     def headers(self) -> _HeadersType:
         return self.session.headers
 
     @headers.setter
-    @deprecated("Use '.session.headers' instead")
+    @deprecated("Use '.session.headers' instead. Removal expected on or after 2028-07-01.")
     def headers(self, value: _HeadersType | None) -> None:
         self.session.headers = value  # type: ignore [ty:invalid-assignment]
 
     @headers.deleter
-    @deprecated("Use '.session.headers' instead")
+    @deprecated("Use '.session.headers' instead. Removal expected on or after 2028-07-01.")
     def headers(self) -> None:
         del self.session.headers
 

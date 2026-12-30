@@ -23,13 +23,15 @@ class Phone2Action:
     .. version-deprecated:: v0.20.0
 
         Deprecated in favor of :class:`parsons.CapitolCanary`.
+        Removal expected on or after 2027-07-01.
 
     """
 
     def __init__(self, app_id=None, app_key=None):
         self.capitol_canary = CapitolCanary(app_id, app_key)
         warnings.warn(
-            "The Phone2Action class is being deprecated and replaced by CapitalCanary.",
+            "The Phone2Action class is being deprecated and replaced by CapitalCanary. "
+            "Removal expected on or after 2027-07-01.",
             DeprecationWarning,
             stacklevel=2,
         )

@@ -9,7 +9,7 @@ from dbt.contracts.results import NodeResult, NodeStatus, SourceFreshnessResult
 
 
 class Manifest:
-    """A wrapper for dbt execution results."""
+    """DBT execution results."""
 
     def __init__(
         self,
@@ -18,15 +18,25 @@ class Manifest:
         *,
         dbt_manifest: RunExecutionResult | None = None,
     ) -> None:
+        """
+        Instantiate the Manifest class.
+
+        .. version-changed:: v6.0.0
+
+            Deprecated first positional argument `dbt_manifest` in favor of `run_execution_result` argument.
+            Removal expected on or after 2028-07-01.
+
+        """
         self.command = command
         self.run_execution_result = run_execution_result
         if self.run_execution_result is None and dbt_manifest is not None:
-            self.run_execution_result = dbt_manifest
             warnings.warn(
-                "dbt_manifest keyword is deprecated, use run_execution_result instead.",
+                "dbt_manifest keyword is deprecated, use run_execution_result instead. "
+                "Removal expected on or after 2028-07-01.",
                 category=DeprecationWarning,
                 stacklevel=2,
             )
+            self.run_execution_result = dbt_manifest
         if self.run_execution_result is None:
             raise Exception("missing run_execution_result")
 
@@ -71,10 +81,12 @@ class Manifest:
         .. version-deprecated:: v6.0.0
 
             Deprecated `dbt_manifest` attribute in favor of `run_execution_result`, as the former was a misnomer.
+            Removal expected on or after 2028-07-01.
 
         """
         warnings.warn(
-            "dbt_manifest attribute is deprecated, use run_execution_result instead.",
+            "dbt_manifest attribute is deprecated, use run_execution_result instead."
+            "Removal expected on or after 2028-07-01.",
             category=DeprecationWarning,
             stacklevel=2,
         )

@@ -13,40 +13,39 @@ repos:
     hooks:
       - id: bandit
         name: bandit
-        entry: uv run bandit
-        args: [--confidence-level medium, --severity-level medium, --exclude test]
+        entry: uv run bandit --confidence-level medium --severity-level medium
         language: system
         pass_filenames: true
-        types: [python, toml]
+        types_or: [python, toml]
 
       - id: sphinx-lint
         name: sphinx lint
         entry: uv run sphinx-lint
         language: system
         pass_filenames: true
-        types: [rst, toml]
+        types_or: [rst, toml]
 
       - id: ruff-check
         name: ruff check
-        entry: uv run ruff check
-        args: [--fix]
+        entry: uv run ruff check --fix
+        exclude: ^test/
         language: system
         pass_filenames: true
-        types: [python, toml]
+        types_or: [python, toml]
 
       - id: ruff-format
         name: ruff format
         entry: uv run ruff format
         language: system
         pass_filenames: true
-        types: [python, toml]
+        types_or: [python, toml]
 
       - id: generate-stubs
         name: generate stubs
         entry: uv run ./types/generate_init_pyi.py
         language: system
         pass_filenames: false
-        types: [python]
+        types_or: [python]
 
       - id: sphinx-test
         name: test documentation build
@@ -55,7 +54,7 @@ repos:
         always_run: true
         pass_filenames: false
         stages: [pre-push]
-        types: [rst, python, toml]
+        types_or: [rst, python, toml]
 
       - id: pytest
         name: pytest
@@ -64,4 +63,4 @@ repos:
         always_run: true
         pass_filenames: false
         stages: [pre-push]
-        types: [python, toml]
+        types_or: [python, toml]
